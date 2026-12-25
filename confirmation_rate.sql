@@ -81,6 +81,16 @@ from Signups s left join Confirmations c
     left join all_confirmed a 
     on c.user_id = a.user_id
 group by s.user_id
+  /* 
+  Output: 
+| user_id | total_mensajes | confirmados_ |
+| ------- | -------------- | ------------ |
+| 3       | 2              | 0            |
+| 7       | 3              | 3            |
+| 2       | 2              | 1            |
+| 6       | 0              | 0            |
+  
+  */
 
 ----- Adjust to the problem using no functions -- Runtime 556 ms Beats 85.64% --
 with all_confirmed as ( 
@@ -96,6 +106,15 @@ from Signups s left join Confirmations c
     left join all_confirmed a 
     on s.user_id = a.user_id
 GROUP BY s.user_id, a.yes_confirmed;
+/*
+Output: 
+| user_id | confirmation_rate |
+| ------- | ----------------- |
+| 6       | 0                 |
+| 3       | 0                 |
+| 7       | 1                 |
+| 2       | 0.5               |
+*/
 
 ----- solution using AVG() -- Runtime 546 ms Beats 89.18%
 SELECT s.user_id,
